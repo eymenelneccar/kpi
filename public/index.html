@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>نموذج قياس رضا العملاء</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-header fade-in">
+    <div class="brand">
+      <!-- لوجو مصغّر بصورة -->
+      <div class="logo">
+        <img src="/media/icon.jpg" alt="Logo" class="logo-img" />
+      </div>
+      <div class="brand-text">
+        <div class="brand-title">أداة قياس رضا العملاء</div>
+        <div class="brand-subtitle">تجربة أجمل، قرارات أدق</div>
+      </div>
+    </div>
+  </div>
+  <div class="container">
+    <h1>أداة قياس رضا العملاء</h1>
+    <p class="muted">قيّم تجربتك ويانا وخبرنا شنو نكدر نطوّر.</p>
+
+    <div class="card fade-in">
+      <h1>قيّم تجربتك</h1>
+      <p class="muted">خلّ نسمع رأيك حتى نطوّر الخدمة ونوصل للأفضل.</p>
+
+      <form id="feedbackForm">
+        <h2>معلوماتك (اختياري)</h2>
+        <div class="row">
+          <div>
+            <label>الاسم</label>
+            <input type="text" name="name" placeholder="اسمك" />
+          </div>
+          <div>
+            <label>الإيميل</label>
+            <input type="email" name="email" placeholder="your@email.com"/>
+          </div>
+        </div>
+
+        <div class="row">
+          <div style="grid-column: 1 / -1;">
+            <label>اسم مشروعك <span class="muted">(مطلوب)</span></label>
+            <input type="text" name="projectName" id="projectName" placeholder="مثال: متجر إلكتروني، تطبيق حجوزات..." required />
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label>التلفون</label>
+            <input type="tel" name="phone" placeholder="+964..." />
+          </div>
+          <div>
+            <label class="rating-label">التقييم العام</label>
+            <div class="rating-wrap">
+              <div class="rating-group" id="ratingStars" aria-label="التقييم العام (1 إلى 5)">
+                <span class="star" data-value="1" aria-label="نجمة 1">★</span>
+                <span class="star" data-value="2" aria-label="نجمتان">★</span>
+                <span class="star" data-value="3" aria-label="3 نجوم">★</span>
+                <span class="star" data-value="4" aria-label="4 نجوم">★</span>
+                <span class="star" data-value="5" aria-label="5 نجوم">★</span>
+              </div>
+              <div class="rating-hint" id="ratingHint"></div>
+            </div>
+            <input type="hidden" name="rating" id="ratingInput" />
+          </div>
+        </div>
+
+        <h2>تفاصيل التجربة</h2>
+        <label>شنو أكثر شي عجبك؟</label>
+        <textarea name="liked" placeholder="اكتب اللي أعجبك..."></textarea>
+
+        <!-- داخل الفورم وبعد "تفاصيل التجربة" -->
+        <label>شنو اقتراحك حتى نتحسن؟</label>
+        <textarea name="suggestions" placeholder="اكتب اقتراحاتك..."></textarea>
+        
+        <!-- كان هنا حقل الـ NPS كـ select، سنستبدله بنجوم 0-10 -->
+        <label>هل تنصح بخدمتنا لصديق؟ (من 0 إلى 10)</label>
+        <div class="rating-wrap nps">
+          <div class="rating-group" id="npsStars" aria-label="الترشيح (0 إلى 10)">
+            <span class="star" data-value="0" aria-label="0" title="0">★</span>
+            <span class="star" data-value="1" aria-label="1" title="1">★</span>
+            <span class="star" data-value="2" aria-label="2" title="2">★</span>
+            <span class="star" data-value="3" aria-label="3" title="3">★</span>
+            <span class="star" data-value="4" aria-label="4" title="4">★</span>
+            <span class="star" data-value="5" aria-label="5" title="5">★</span>
+            <span class="star" data-value="6" aria-label="6" title="6">★</span>
+            <span class="star" data-value="7" aria-label="7" title="7">★</span>
+            <span class="star" data-value="8" aria-label="8" title="8">★</span>
+            <span class="star" data-value="9" aria-label="9" title="9">★</span>
+            <span class="star" data-value="10" aria-label="10" title="10">★</span>
+          </div>
+          <div class="rating-hint" id="npsHint"></div>
+        </div>
+        <input type="hidden" name="nps" id="npsInput" />
+
+        <div class="actions">
+          <button id="submitBtn" type="submit">إرسال التقييم</button>
+          <!-- تم حذف عبارة: مطلوب: اختيار التقييم النجمي -->
+        </div>
+
+        <div id="msg"></div>
+      </form>
+    </div>
+
+    <div class="card fade-in" id="referralCard" style="display:none;">
+      <div class="referral" id="referralBlock">
+        <h2 class="ref-title">عجبك شغلنا؟ رشّحنا لصديقك <span class="muted">(اختياري)</span></h2>
+        <form id="referralForm">
+          <div class="row">
+            <div>
+              <label>اسم الصديق / مشروعه</label>
+              <input type="text" name="friendName" placeholder="اسم الصديق أو اسم مشروعه" />
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label>رقم الصديق</label>
+              <input type="tel" name="friendPhone" placeholder="+964..." inputmode="tel" />
+            </div>
+          </div>
+          <div class="actions">
+            <button type="submit">إرسال الترشيح</button>
+          </div>
+          <div id="refMsg"></div>
+        </form>
+        <!-- داخل بطاقة الترشيح referralCard -->
+        <p class="muted">تگدر تنسخ هذا الرابط وتبعثه لصديقك: 
+          <a id="shareUrl" href="#" target="_blank" rel="noopener">الرابط</a>
+          <button type="button" id="copyShareBtn">انسخ الرابط</button>
+          <button type="button" id="shareBtn">شارك الرابط</button>
+          <!-- تم حذف زري واتساب وإنستغرام -->
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- تم حذف رابط اللوحة الإدارية من هذه الصفحة حسب طلبك -->
+  </div>
+
+  <script src="./main.js"></script>
+</body>
+</html>
