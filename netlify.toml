@@ -1,0 +1,21 @@
+[build]
+  publish = "public"
+  # لا نحتاج build command لأن الموقع ثابت
+
+# خرائط نظيفة للروابط
+[[redirects]]
+  from = "/admin"
+  to = "/admin.html"
+  status = 200
+
+[[redirects]]
+  from = "/login"
+  to = "/login.html"
+  status = 200
+
+# تمرير API للباك-إند
+[[redirects]]
+  from = "/api/*"
+  to = "https://YOUR-BACKEND-HOST/api/:splat"
+  status = 200
+  force = true
